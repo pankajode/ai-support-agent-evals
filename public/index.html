@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Support Agent — RAG + Evals</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><div><h1>AI Support Agent</h1><p>RAG document search · tool calling · Redis cache · answer-quality evals</p></div><span id="health" class="pill">checking…</span></header>
+<main>
+  <section class="card chat">
+    <div id="messages" class="messages"><div class="msg bot">Hi, I'm the support agent. Ask about refunds, passwords, API limits — or try “Where is order ORD-1001?”</div></div>
+    <div class="chips">
+      <button data-q="How long does a refund take?">Refund timing</button>
+      <button data-q="Where is order ORD-1001?">Track ORD-1001</button>
+      <button data-q="What happens when I hit the API rate limit?">API rate limits</button>
+      <button data-q="Please escalate this urgent issue to a human specialist">Escalate</button>
+    </div>
+    <form id="form"><input id="input" placeholder="Ask a support question…" autocomplete="off" required><button>Ask agent</button></form>
+  </section>
+  <aside>
+    <section class="card"><h2>Answer quality evals</h2><p class="muted">Citation recall, tool accuracy, keyword coverage, latency — run against 13 labelled cases.</p>
+      <button id="runEvals" class="primary">Run evals</button><div id="evalOut" class="eval"></div></section>
+    <section class="card"><h2>How it works</h2><ol>
+      <li>Intent router picks a tool: knowledge search, order lookup, system status, or ticket creation.</li>
+      <li>TF-IDF retriever returns cited passages; answers are grounded in them.</li>
+      <li>Redis (or in-memory fallback) caches confident answers.</li>
+      <li>Optional OpenAI generation when <code>USE_OPENAI=true</code>.</li></ol>
+      <p class="muted" id="metrics"></p></section>
+  </aside>
+</main>
+<footer>Built by Pankaj Ode · Node.js / Express · Docker-ready · works with no API key</footer>
+<script src="/app.js"></script></body></html>
